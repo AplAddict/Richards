@@ -2701,9 +2701,16 @@ body.modal-open {
 /* Volvo: original image unmodified; background box is CSS on the wrapper, multiply blends the image's white into it */
 .cert-tile-volvo .cert-tile-media { padding: 0.5rem 0.7rem; background: #e9ebee; border-radius: 10px; overflow: hidden; }
 .cert-tile .cert-logo--volvo { width: 100%; max-width: 100%; max-height: 100%; mix-blend-mode: multiply; object-fit: contain; }
+/* Volkswagen: transparent PNG trimmed of its original canvas padding; stacked mark + wordmark, so give it badge-height room */
+.cert-tile .cert-logo--vw { max-width: 86%; max-height: 80px; }
+/* Volvo is a very wide wordmark: it gets its own centered two-column row so the grid stays even */
+.cert-tile-volvo { grid-column: span 2; }
+@media (min-width: 901px) {
+  .cert-tile-volvo { grid-column: 2 / span 2; }
+}
 @media (max-width: 760px) {
   .cert-tile-media, .cert-tile-featured .cert-tile-media { height: 76px; min-height: 76px; padding: 0.3rem 0.5rem; }
-  .cert-tile-wide-m, .cert-tile-volvo { grid-column: span 2; }
+  .cert-tile-volvo { grid-column: span 2; }
   .cert-tile .cert-logo--mazda { max-height: 30px; }
   .cert-tile .cert-logo--honda-acura { max-height: 66px; }
 }
